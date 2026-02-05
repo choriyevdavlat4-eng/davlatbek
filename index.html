@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Clock</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #babfeb, #233cab , rgb(66, 30, 157));
+        }
+
+        .clock {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px 60px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            color: #fff;
+        }
+
+        .time {
+            font-size: 64px;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        .date {
+            margin-top: 10px;
+            font-size: 18px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="clock">
+        <div class="time" id="time">00:00:00</div>
+        <div class="date" id="date">Loading...</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            let hour = now.getHours().toString().padStart(2, '0');
+            let minute = now.getMinutes().toString().padStart(2, '0');
+            let second = now.getSeconds().toString().padStart(2, '0');
+
+            document.getElementById('time').textContent =
+                `${hour}:${minute}:${second}`;
+
+            document.getElementById('date').textContent =
+                now.toDateString();
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+
+</body>
+
+</html>
